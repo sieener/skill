@@ -24,7 +24,7 @@ When user-invoked skills multiply past what you can remember, that piled-up cogn
 ## Frontmatter limits
 
 - **`name`:** at most 64 characters of lowercase letters, digits and hyphens, with neither `anthropic` nor `claude` in it. It names the activity (`processing-pdfs`, `pdf-processing`), in one pattern across the collection.
-- **`description`:** at most 1,024 characters of plain text. A placeholder is an example value or a capitalised word (`approve 57`, `archive/NAME`): angle brackets read as XML tags, and Claude Code lists them escaped. A model-facing description says what the skill does, then when to use it, in the third person ("Extracts text from PDFs", where "I can…" and "You can…" shift the point of view of the system prompt it is injected into and hurt discovery).
+- **`description`:** at most 1,024 characters of plain text. A placeholder is an example value or a capitalised word (`issue 57`, `release/NAME`): angle brackets read as XML tags, and Claude Code lists them escaped. A model-facing description says what the skill does, then when to use it, in the third person ("Extracts text from PDFs", where "I can…" and "You can…" shift the point of view of the system prompt it is injected into and hurt discovery).
 
 ## Packaging and hygiene
 
