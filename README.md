@@ -53,6 +53,8 @@ The Codex and GitHub Copilot blocks under Installation also install this fork. T
 | In-progress skills | Hidden from a default install; name one with `--skill <name>` | No: not in the skills list in `plugin.json` |
 | Codex invocation policy (`agents/openai.yaml`) | Yes, copied with each skill | Yes, ships in each skill folder |
 
+This fork ships no hooks, commands or agents. An `npx skills` install copies skill folders only, so it would load none of them anyway.
+
 ## Installation (30-second setup)
 
 A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
