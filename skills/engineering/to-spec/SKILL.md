@@ -4,9 +4,9 @@ description: "Turn the current conversation into a spec and publish it to the pr
 disable-model-invocation: true
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
+This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know. The one question you ask is the seam check in step 2.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-agent-skills`.
+The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run the `setup-agent-skills` skill.
 
 ## Process
 
@@ -73,3 +73,5 @@ A description of the things that are out of scope for this spec.
 Any further notes about the feature.
 
 </spec-template>
+
+Adapted from `to-spec` in mattpocock/skills (MIT License; see LICENSE here).
