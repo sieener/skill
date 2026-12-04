@@ -4,6 +4,13 @@ Generate **several radically different UI variations** on a single route, switch
 
 If the question is about logic/state rather than what something looks like, this is the wrong branch. Use [LOGIC.md](LOGIC.md).
 
+## Contents
+
+- When this is the right shape
+- Two sub-shapes: A, an existing page (preferred); B, a new page
+- Process: the question and N, the variants, wiring, the floating switcher, handover, capture and clean up
+- Anti-patterns
+
 ## When this is the right shape
 
 - "What should this page look like?"
@@ -72,7 +79,7 @@ return (
 
 For sub-shape A (existing page): keep all the existing data fetching above the switcher; only the rendered subtree changes per variant.
 
-For sub-shape B (new page): the throwaway route under `/prototype/<name>` mounts the same switcher.
+For sub-shape B (new page): the throwaway route, placed by the project's routing convention, mounts the same switcher.
 
 ### 4. Build the floating switcher
 
