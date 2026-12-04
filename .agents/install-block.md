@@ -11,8 +11,8 @@ Claude Code installs from its official marketplace, `claude-plugins-official`. E
 | Agent         | Route                            | Updates itself?                                                  |
 | ------------- | -------------------------------- | ---------------------------------------------------------------- |
 | Claude Code   | `@claude-plugins-official`       | Yes, by default                                                  |
-| Codex         | `@mattpocock` marketplace        | Yes, at startup, by default                                      |
-| Copilot CLI   | `@mattpocock` marketplace        | Yes, after a one-time `autoUpdate: true`                         |
+| Codex         | `@sieener-skill` marketplace     | Yes, at startup, by default                                      |
+| Copilot CLI   | `@sieener-skill` marketplace     | Yes, after a one-time `autoUpdate: true`                         |
 | VS Code       | Chat: Install Plugin From Source | Yes, daily, by default                                           |
 | Gemini CLI    | `gemini skills install` (copies) | No. A Gemini extension would need a flat `skills/<name>/` layout |
 | Everyone else | skills.sh                        | No. Run `npx skills update`, and re-run `add` for new skills     |
@@ -20,6 +20,41 @@ Claude Code installs from its official marketplace, `claude-plugins-official`. E
 Sources (2026-10-08): Codex `core-plugins/src/manager.rs`; Copilot [cli-config-dir-reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference); VS Code `pluginAutoUpdate.ts`; Gemini `skillLoader.ts`.
 
 Nobody has run Auggie, Droid, Qwen or Goose against this repo, so they stay on skills.sh until someone does.
+
+## This fork
+
+`README.md` carries this block near the top.
+
+<canonical-block name="fork">
+
+This repository is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). Pick one of the two routes.
+
+With `npx skills` (editable files, manual updates):
+
+```bash
+npx skills@latest add sieener/skill                 # choose from the skills
+npx skills@latest add sieener/skill --list          # list them without installing
+npx skills@latest add sieener/skill --skill <name>  # one skill
+npx skills@latest add sieener/skill@vX.Y.Z          # pinned to a release tag
+```
+
+As a Claude Code plugin, from this repo's own marketplace:
+
+```bash
+claude plugin marketplace add sieener/skill
+claude plugin install mattpocock-skills@sieener-skill
+```
+
+The Codex and GitHub Copilot blocks under Installation also install this fork. The Claude Code, Gemini CLI and skills.sh blocks there install upstream's `mattpocock/skills`.
+
+| Feature | `npx skills` | Plugin |
+| --- | --- | --- |
+| Engineering and productivity skills | Yes | Yes |
+| Misc skills | Yes | No: not in the skills list in `plugin.json` |
+| In-progress skills | Hidden from a default install; name one with `--skill <name>` | No: not in the skills list in `plugin.json` |
+| Codex invocation policy (`agents/openai.yaml`) | Yes, copied with each skill | Yes, ships in each skill folder |
+
+</canonical-block>
 
 ## Claude Code
 
@@ -38,8 +73,8 @@ Updates itself by default.
 <canonical-block name="codex">
 
 ```bash
-codex plugin marketplace add mattpocock/skills
-codex plugin add mattpocock-skills@mattpocock
+codex plugin marketplace add sieener/skill
+codex plugin add mattpocock-skills@sieener-skill
 ```
 
 Updates itself at startup.
@@ -48,13 +83,13 @@ Updates itself at startup.
 
 ## GitHub Copilot (CLI and VS Code)
 
-Use the marketplace, not `copilot plugin install mattpocock/skills`. Copilot has deprecated direct repo installs, and they can't auto-update. The `extraKnownMarketplaces` entry follows the documented schema, but nobody has run it yet.
+Use the marketplace, not `copilot plugin install sieener/skill`. Copilot has deprecated direct repo installs, and they can't auto-update. The `extraKnownMarketplaces` entry follows the documented schema, but nobody has run it yet.
 
 <canonical-block name="copilot">
 
 ```bash
-copilot plugin marketplace add mattpocock/skills
-copilot plugin install mattpocock-skills@mattpocock
+copilot plugin marketplace add sieener/skill
+copilot plugin install mattpocock-skills@sieener-skill
 ```
 
 Then, once, add to `~/.copilot/settings.json`:
@@ -62,12 +97,12 @@ Then, once, add to `~/.copilot/settings.json`:
 ```json
 {
   "extraKnownMarketplaces": {
-    "mattpocock": { "source": { "source": "github", "repo": "mattpocock/skills" }, "autoUpdate": true }
+    "sieener-skill": { "source": { "source": "github", "repo": "sieener/skill" }, "autoUpdate": true }
   }
 }
 ```
 
-In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/mattpocock/skills`. It updates daily.
+In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/sieener/skill`. It updates daily.
 
 </canonical-block>
 

@@ -22,6 +22,35 @@ If you want to keep up with changes to these skills, and any new ones I create, 
 
 [Sign Up To The Newsletter](https://www.aihero.dev/s/skills-newsletter)
 
+## This fork
+
+This repository is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). Pick one of the two routes.
+
+With `npx skills` (editable files, manual updates):
+
+```bash
+npx skills@latest add sieener/skill                 # choose from the skills
+npx skills@latest add sieener/skill --list          # list them without installing
+npx skills@latest add sieener/skill --skill <name>  # one skill
+npx skills@latest add sieener/skill@vX.Y.Z          # pinned to a release tag
+```
+
+As a Claude Code plugin, from this repo's own marketplace:
+
+```bash
+claude plugin marketplace add sieener/skill
+claude plugin install mattpocock-skills@sieener-skill
+```
+
+The Codex and GitHub Copilot blocks under Installation also install this fork. The Claude Code, Gemini CLI and skills.sh blocks there install upstream's `mattpocock/skills`.
+
+| Feature | `npx skills` | Plugin |
+| --- | --- | --- |
+| Engineering and productivity skills | Yes | Yes |
+| Misc skills | Yes | No: not in the skills list in `plugin.json` |
+| In-progress skills | Hidden from a default install; name one with `--skill <name>` | No: not in the skills list in `plugin.json` |
+| Codex invocation policy (`agents/openai.yaml`) | Yes, copied with each skill | Yes, ships in each skill folder |
+
 ## Installation (30-second setup)
 
 A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
@@ -43,8 +72,8 @@ Updates itself by default.
 <summary><strong>Codex</strong></summary>
 
 ```bash
-codex plugin marketplace add mattpocock/skills
-codex plugin add mattpocock-skills@mattpocock
+codex plugin marketplace add sieener/skill
+codex plugin add mattpocock-skills@sieener-skill
 ```
 
 Updates itself at startup.
@@ -55,8 +84,8 @@ Updates itself at startup.
 <summary><strong>GitHub Copilot</strong> (CLI and VS Code)</summary>
 
 ```bash
-copilot plugin marketplace add mattpocock/skills
-copilot plugin install mattpocock-skills@mattpocock
+copilot plugin marketplace add sieener/skill
+copilot plugin install mattpocock-skills@sieener-skill
 ```
 
 Then, once, add to `~/.copilot/settings.json`:
@@ -64,12 +93,12 @@ Then, once, add to `~/.copilot/settings.json`:
 ```json
 {
   "extraKnownMarketplaces": {
-    "mattpocock": { "source": { "source": "github", "repo": "mattpocock/skills" }, "autoUpdate": true }
+    "sieener-skill": { "source": { "source": "github", "repo": "sieener/skill" }, "autoUpdate": true }
   }
 }
 ```
 
-In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/mattpocock/skills`. It updates daily.
+In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/sieener/skill`. It updates daily.
 
 </details>
 
