@@ -45,4 +45,4 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
 9. Clean up all **implementer subagent** worktrees.
 
-Adapted from `implement-spec` in mattpocock/skills (MIT License; see LICENSE here); bounded review fix-loop adapted from `subagent-driven-development` and `receiving-code-review` in obra/superpowers (MIT License; see `THIRD-PARTY-NOTICES.md`).
+Adapted from `implement-spec` in mattpocock/skills (MIT License; see LICENSE here); bounded review fix-loop adapted from `subagent-driven-development` and `receiving-code-review` in obra/superpowers (MIT License, Copyright (c) 2025 Jesse Vincent; see `THIRD-PARTY-NOTICES.md` at the root of sieener/skill).

@@ -24,7 +24,9 @@ If you want to keep up with changes to these skills, and any new ones I create, 
 
 ## This fork
 
-This repository is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). Pick one of the two routes.
+This repository is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). The engineering, productivity and misc skills here include adapted versions of upstream's; upstream's `code-review` is `spec-review` and `setup-matt-pocock-skills` is `setup-agent-skills`. Sections adapted from obra/superpowers are credited in [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).
+
+Pick one of the two routes.
 
 With `npx skills` (editable files, manual updates):
 

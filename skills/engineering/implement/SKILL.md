@@ -16,4 +16,4 @@ Once done, commit your work to the current branch.
 
 Then load the `spec-review` skill (the Skill tool, where the CLI has one) to review the work. Before fixing any finding, verify it against the codebase and spec: fix confirmed issues and re-run the covering tests; push back with technical reasoning (citing code, tests, or spec) on findings that are wrong, break existing behavior, or violate YAGNI, and ask the user when a finding is ambiguous or conflicts with the spec. Commit any fixes on top.
 
-Adapted from `implement` in mattpocock/skills (MIT License; see LICENSE here); review-verification guidance adapted from `receiving-code-review` in obra/superpowers (MIT License; see `THIRD-PARTY-NOTICES.md`).
+Adapted from `implement` in mattpocock/skills (MIT License; see LICENSE here); review-verification guidance adapted from `receiving-code-review` in obra/superpowers (MIT License, Copyright (c) 2025 Jesse Vincent; see `THIRD-PARTY-NOTICES.md` at the root of sieener/skill).
