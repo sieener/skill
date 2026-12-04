@@ -18,7 +18,8 @@ def disables_model(skill_dir):
 def codex_forbids_implicit(skill_dir):
     path = skill_dir / "agents" / "openai.yaml"
     if not path.exists():
-        return False
+        # .agents/invocation.md: every skill carries one.
+        raise AssertionError(f"{path} is missing")
     policy = yaml.safe_load(path.read_text(encoding="utf-8")).get("policy") or {}
     return policy.get("allow_implicit_invocation", True) is False
 
