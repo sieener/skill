@@ -3,7 +3,7 @@ Skills are organized into bucket folders under `skills/`:
 - `engineering/`: daily code work
 - `productivity/`: daily non-code workflow tools
 - `misc/`: kept around but rarely used, not promoted
-- `in-progress/`: beta: public on purpose, feedback wanted, not shipped in the plugin
+- `in-progress/`: beta: public on purpose, feedback wanted, not shipped in the plugin, hidden from a default `npx skills` install (every `SKILL.md` there sets `metadata.internal: true`)
 - `deprecated/`: no longer used
 
 Every skill in `engineering/` or `productivity/` (the **promoted** buckets) must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array (the Claude Code plugin ships exactly the promoted set). Skills in `misc/`, `in-progress/`, and `deprecated/` must not appear in either.

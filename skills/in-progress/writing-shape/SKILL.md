@@ -2,6 +2,8 @@
 name: writing-shape
 description: "Writing, exploit: shape raw material into an article, paragraph by paragraph."
 disable-model-invocation: true
+metadata:
+  internal: true
 ---
 
 <what-to-do>
