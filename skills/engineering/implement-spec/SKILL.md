@@ -39,7 +39,7 @@ Communication to and from subagents should be sparse. Communicate primarily thro
    - **Verify first.** Check each finding against the codebase and spec before dispatching a fix. Push back with technical reasoning on findings that contradict the spec, break existing behavior, or add unused scope (YAGNI), and record the ruling in the ledger.
    - **Fix.** Dispatch a fresh **implementer subagent** with the confirmed open findings (where the CLI has no subagents, fix in-session). It fixes each item, runs the covering tests, and reports the command and output. Never fix findings in this session when subagents are available.
    - **Re-review.** Re-run `spec-review` on the integration branch (scoped to the open findings and fix diff), then record a one-line ledger entry: `Review round <R>/3: <X> fixed, <Y> open (<one-liners>)`.
-   - **Breaker (after round 3).** Stop dispatching if findings remain. Adjudicate each remaining item yourself against the spec: park contestable or non-blocking items with a ruling (`Parked: <finding> — <reason>`), or stop and ask the user if a remaining defect is load-bearing or ambiguous. Never silently discard a finding.
+   - **Breaker (after round 3).** Stop dispatching if findings remain. Adjudicate each remaining item yourself against the spec: park contestable or non-blocking items with a ruling (`Parked: <finding>: <reason>`), or stop and ask the user if a remaining defect is load-bearing or ambiguous. Never silently discard a finding.
 
 8. If a draft PR exists, comment the code review's reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch.
 

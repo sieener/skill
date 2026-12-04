@@ -80,7 +80,7 @@ Classify the baseline failure before choosing how to word a rule. A form that pr
 | Baseline failure | Right form | Wrong form |
 |---|---|---|
 | Skips or violates a rule under pressure (knows better, does it anyway) | Prohibition + explicit loophole counters (rationalization table, red flags) | Soft guidance ("prefer...", "consider...") |
-| Complies, but output has the wrong shape (bloated, buried verdict, restated spec) | Positive recipe or contract: state what the output is — its parts, in order | Prohibition list ("don't restate", "never narrate") |
+| Complies, but output has the wrong shape (bloated, buried verdict, restated spec) | Positive recipe or contract: state what the output is: its parts, in order | Prohibition list ("don't restate", "never narrate") |
 | Omits a required element from something it already produces | Structural: a required field or slot in the template it fills in | Prose reminders near the template |
 | Behavior depends on a condition | Conditional keyed to an observable predicate ("if the brief exists, cite it") | Unconditional rule + exemption clauses |
 
