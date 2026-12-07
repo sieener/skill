@@ -6,11 +6,11 @@ One install story, one wording. `README.md`, `.changeset/*`, and every page unde
 
 Lead with installs that update themselves. Fall back to skills.sh, labelled "manual updates", only for agents that have no such install. Call a route managed only if it updates without the user running a command. Put any one-time opt-in beside its install command. Never promise "instant".
 
-Claude Code installs from its official marketplace, `claude-plugins-official`. Every other managed route installs from this repo's own marketplace, `.claude-plugin/marketplace.json` and `plugin.json`. Those routes reinstall only when the `version` in `plugin.json` changes. The Release workflow runs `npm run version`, which copies that field from `package.json`, so users get a release when the "chore: version skills" PR merges.
+Every plugin route installs from this repo's own marketplace, `.claude-plugin/marketplace.json` and `plugin.json`; Claude Code's official marketplace, `claude-plugins-official`, lists upstream's `mattpocock-skills`, not this fork. Those routes reinstall only when the `version` in `plugin.json` changes. The Release workflow runs `npm run version`, which copies that field from `package.json`, so users get a release when the "chore: version skills" PR merges.
 
 | Agent         | Route                            | Updates itself?                                                  |
 | ------------- | -------------------------------- | ---------------------------------------------------------------- |
-| Claude Code   | `@claude-plugins-official`       | Yes, by default                                                  |
+| Claude Code   | `@sieener-skill` marketplace     | Yes, after turning on auto-update for the marketplace in `/plugin` |
 | Codex         | `@sieener-skill` marketplace     | Yes, at startup, by default                                      |
 | Copilot CLI   | `@sieener-skill` marketplace     | Yes, after a one-time `autoUpdate: true`                         |
 | VS Code       | Chat: Install Plugin From Source | Yes, daily, by default                                           |
@@ -45,7 +45,7 @@ claude plugin marketplace add sieener/skill
 claude plugin install mattpocock-skills@sieener-skill
 ```
 
-The Codex and GitHub Copilot blocks under Installation also install this fork. The Claude Code, Gemini CLI and skills.sh blocks there install upstream's `mattpocock/skills`.
+The blocks under Installation below install this fork too.
 
 | Feature | `npx skills` | Plugin |
 | --- | --- | --- |
@@ -61,10 +61,11 @@ The Codex and GitHub Copilot blocks under Installation also install this fork. T
 <canonical-block name="claude-code">
 
 ```bash
-claude plugin install mattpocock-skills@claude-plugins-official
+claude plugin marketplace add sieener/skill
+claude plugin install mattpocock-skills@sieener-skill
 ```
 
-Updates itself by default.
+Does not update itself until you turn on auto-update for the `sieener-skill` marketplace in `/plugin`.
 
 </canonical-block>
 
@@ -113,8 +114,8 @@ Gemini doesn't read `.claude-plugin`, and `--path` takes one bucket. One install
 <canonical-block name="gemini">
 
 ```bash
-gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering
-gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity
+gemini skills install https://github.com/sieener/skill.git --path skills/engineering
+gemini skills install https://github.com/sieener/skill.git --path skills/productivity
 ```
 
 Re-run both commands to update.
@@ -128,7 +129,7 @@ Re-run both commands to update.
 <canonical-block name="other-agents">
 
 ```bash
-npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
+npx skills@latest add sieener/skill -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
 ```
 
 When the installer asks which skills to take, include `setup-agent-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
@@ -140,7 +141,7 @@ Use the single-skill form wherever one skill is named on its own. `docs/` pages 
 <canonical-block name="skills-sh-one-skill">
 
 ```bash
-npx skills@latest add mattpocock/skills --skill=<name>
+npx skills@latest add sieener/skill --skill=<name>
 ```
 
 ```bash

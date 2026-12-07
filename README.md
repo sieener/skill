@@ -44,7 +44,7 @@ claude plugin marketplace add sieener/skill
 claude plugin install mattpocock-skills@sieener-skill
 ```
 
-The Codex and GitHub Copilot blocks under Installation also install this fork. The Claude Code, Gemini CLI and skills.sh blocks there install upstream's `mattpocock/skills`.
+The blocks under Installation below install this fork too.
 
 | Feature | `npx skills` | Plugin |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ This fork ships no hooks, commands or agents. An `npx skills` install copies ski
 
 ## Installation (30-second setup)
 
-A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
+A plugin updates itself once its marketplace has auto-update on. [skills.sh](https://skills.sh) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
 
 ### 1. Get the skills
 
@@ -65,10 +65,11 @@ A plugin updates itself. [skills.sh](https://skills.sh/mattpocock/skills) copies
 <summary><strong>Claude Code</strong></summary>
 
 ```bash
-claude plugin install mattpocock-skills@claude-plugins-official
+claude plugin marketplace add sieener/skill
+claude plugin install mattpocock-skills@sieener-skill
 ```
 
-Updates itself by default.
+Does not update itself until you turn on auto-update for the `sieener-skill` marketplace in `/plugin`.
 
 </details>
 
@@ -110,8 +111,8 @@ In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.c
 <summary><strong>Gemini CLI</strong> (manual updates)</summary>
 
 ```bash
-gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering
-gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity
+gemini skills install https://github.com/sieener/skill.git --path skills/engineering
+gemini skills install https://github.com/sieener/skill.git --path skills/productivity
 ```
 
 Re-run both commands to update.
@@ -122,7 +123,7 @@ Re-run both commands to update.
 <summary><strong>Any other agent, or editable files</strong> (manual updates)</summary>
 
 ```bash
-npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
+npx skills@latest add sieener/skill -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
 ```
 
 When the installer asks which skills to take, include `setup-agent-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
