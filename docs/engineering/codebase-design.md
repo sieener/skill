@@ -69,7 +69,7 @@ It does now, but for a long time it did not. v1.0 removed the inline deep-module
 
 **Does the design-it-twice pattern work outside Claude Code?**
 
-Not cleanly. `DESIGN-IT-TWICE.md` says "spawn 3+ sub-agents in parallel using the Agent tool", and "Agent" is the name of a Claude Code [tool](https://www.aihero.dev/ai-coding-dictionary/tool). The repo ships metadata for other [harnesses](https://www.aihero.dev/ai-coding-dictionary/harness), including Codex, and those may have no tool with that name. So the parallel-design phase is less portable than the skill's metadata suggests. [Issue #564](https://github.com/mattpocock/skills/issues/564) tracks this, and it is open.
+Yes, with one difference. `DESIGN-IT-TWICE.md` says to spawn 3+ sub-agents in parallel, each with a fresh context window, and names no particular tool. Where the [harness](https://www.aihero.dev/ai-coding-dictionary/harness) has no sub-agents, the agent draws the designs one after another itself, keeping each brief separate. Upstream's [issue #564](https://github.com/mattpocock/skills/issues/564) tracks the Claude Code tool name in its wording, and it is open there.
 
 **Can I add my own concepts to the glossary, such as connascence, module secrets, [progressive disclosure](https://www.aihero.dev/ai-coding-dictionary/progressive-disclosure)?**
 
