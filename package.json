@@ -19,5 +19,38 @@
     "@changesets/cli": "^2.30.0",
     "yaml": "^2.9.1"
   },
-  "packageManager": "npm@10.9.4"
+  "packageManager": "npm@10.9.4",
+  "pi": {
+    "skills": [
+      "./skills/engineering/ask-matt",
+      "./skills/engineering/diagnosing-bugs",
+      "./skills/engineering/grill-with-docs",
+      "./skills/engineering/triage",
+      "./skills/engineering/improve-codebase-architecture",
+      "./skills/engineering/setup-agent-skills",
+      "./skills/engineering/tdd",
+      "./skills/engineering/to-spec",
+      "./skills/engineering/to-tickets",
+      "./skills/engineering/wayfinder",
+      "./skills/engineering/implement",
+      "./skills/engineering/implement-spec",
+      "./skills/engineering/prototype",
+      "./skills/engineering/research",
+      "./skills/engineering/domain-modeling",
+      "./skills/engineering/codebase-design",
+      "./skills/engineering/spec-review",
+      "./skills/engineering/pr",
+      "./skills/engineering/retro",
+      "./skills/engineering/wizard",
+      "./skills/productivity/grill-me",
+      "./skills/productivity/grilling",
+      "./skills/productivity/handoff",
+      "./skills/productivity/teach",
+      "./skills/productivity/to-questionnaire",
+      "./skills/productivity/wait-what",
+      "./skills/productivity/writing-for-agents",
+      "./skills/misc/migrate-to-shoehorn",
+      "./skills/misc/setup-pre-commit"
+    ]
+  }
 }
