@@ -6,7 +6,7 @@ Skills are organized into bucket folders under `skills/`:
 - `in-progress/`: beta: public on purpose, feedback wanted, not shipped in the plugin, hidden from a default `npx skills` install (every `SKILL.md` there sets `metadata.internal: true`)
 - `deprecated/`: no longer used
 
-Every skill in `engineering/` or `productivity/` (the **promoted** buckets) must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array (the Claude Code plugin ships exactly the promoted set). Skills in `misc/`, `in-progress/`, and `deprecated/` must not appear in either.
+Every skill in `engineering/` or `productivity/` (the **promoted** buckets) must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array (the Claude Code plugin ships exactly the promoted set). Skills in `misc/`, `in-progress/`, and `deprecated/` must not appear in either, with one exception in this fork: the plugin also ships `misc/migrate-to-shoehorn` and `misc/setup-pre-commit`, the owner's adapted copies. The same skills list is in `package.json` (`pi.skills`, for Pi) and is loaded by `.antigravity-plugin/plugin.json` (`skills`); `tests/test_plugin_skills.py` keeps the three in step.
 
 Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md). `.claude-plugin/marketplace.json` is the repo's own marketplace. Every plugin route installs from it; `claude-plugins-official` lists upstream's plugin, not this fork. Run `claude plugin validate . --strict` after touching either manifest. [ADR 0002](./.agents/adr/0002-ship-as-a-claude-code-plugin.md) records why.
 

@@ -46,12 +46,15 @@ claude plugin install mattpocock-skills@sieener-skill
 
 The blocks under Installation below install this fork too.
 
-| Feature | `npx skills` | Plugin |
-| --- | --- | --- |
-| Engineering and productivity skills | Yes | Yes |
-| Misc skills | Yes | No: not in the skills list in `plugin.json` |
-| In-progress skills | Hidden from a default install; name one with `--skill <name>` | No: not in the skills list in `plugin.json` |
-| Codex invocation policy (`agents/openai.yaml`) | Yes, copied with each skill | Yes, ships in each skill folder |
+| Feature | `npx skills` | Plugin: Claude Code, Codex | Plugin: Pi | Plugin: Antigravity |
+| --- | --- | --- | --- | --- |
+| Engineering and productivity skills | Yes | Yes | Yes | Yes |
+| `migrate-to-shoehorn`, `setup-pre-commit` (misc) | Yes | Yes | Yes | Yes |
+| Other misc skills | Yes | No: not in the plugin's skills list | No | No |
+| In-progress skills | Hidden from a default install; name one with `--skill <name>` | No | No | No |
+| Codex invocation policy (`agents/openai.yaml`) | Yes, copied with each skill | Yes, ships in each skill folder | Not read | Not read |
+
+The plugin installs in Pi as a package (`pi install git:github.com/sieener/skill@<tag>`) and in Antigravity from `.antigravity-plugin/plugin.json` (`agy plugin install https://github.com/sieener/skill/tree/<tag>`). Claude Code and Codex list its skills as `mattpocock-skills:<skill>`; Pi and Antigravity list the bare name.
 
 This fork ships no hooks, commands or agents. An `npx skills` install copies skill folders only, so it would load none of them anyway.
 
